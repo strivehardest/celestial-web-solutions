@@ -29,7 +29,7 @@ function ProductCover({ product, title, compact }) {
           <span className="h-2 w-2 rounded-full bg-red-400" />
           <span className="h-2 w-2 rounded-full bg-yellow-400" />
           <span className="h-2 w-2 rounded-full bg-green-400" />
-          <span className="ml-2 truncate text-[10px] text-gray-500 dark:text-gray-400" style={body}>{product.websiteLabel}</span>
+          <span className="ml-2 truncate text-[10px] text-gray-500 dark:text-gray-400" style={body}>{product.website ? new URL(product.website).hostname : product.websiteLabel}</span>
         </div>
         <div className="relative aspect-[16/9]">
           <Image src={product.cover} alt={`${title} website`} fill sizes="(max-width: 768px) 90vw, 450px" className="object-cover object-top" />
@@ -57,18 +57,24 @@ function StoreLinks({ app }) {
   );
 }
 
+function productWebsite(project) {
+  return project.siteStatus === 'inactive' ? null : project.product.website || null;
+}
+
 export function ProductCard({ project, compact = false, index = 0 }) {
   const { product } = project;
+  const website = productWebsite(project);
   const isMobile = product.platforms?.some((p) => p === 'Android' || p === 'iOS');
   const PlatformIcon = isMobile ? Smartphone : Globe;
 
   return (
     <motion.article
+      id={compact ? undefined : project.slug}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900"
+      className="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900"
     >
       <ProductCover product={product} title={product.name} compact={compact} />
 
@@ -110,9 +116,9 @@ export function ProductCard({ project, compact = false, index = 0 }) {
         <div className={`mt-auto flex flex-col gap-4 ${compact ? 'pt-5' : 'pt-6'}`}>
           {!compact && <StoreLinks app={project.app} />}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold" style={body}>
-            {product.website && (
+            {website && (
               <a
-                href={product.website}
+                href={website}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-orange-600 transition-colors hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300"
@@ -129,15 +135,50 @@ export function ProductCard({ project, compact = false, index = 0 }) {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+          {!compact && website && product.websiteNote && (
+            <p className="text-xs text-gray-500 dark:text-gray-400" style={body}>{product.websiteNote}</p>
+          )}
         </div>
       </div>
     </motion.article>
   );
 }
 
+export function ProductRow({ project, index = 0 }) {
+  const { product } = project;
+  const website = productWebsite(project);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
+      className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
+    >
+      <img src={product.icon} alt={`${product.name} icon`} width={48} height={48} className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-black/5 dark:ring-white/10" />
+      <div className="min-w-0 flex-1">
+        <h3 className="text-base font-bold text-gray-900 dark:text-white" style={display}>{product.name}</h3>
+        <p className="line-clamp-1 text-sm text-gray-600 dark:text-gray-400" style={body}>{product.tagline}</p>
+      </div>
+      <div className="flex shrink-0 items-center gap-3 text-sm font-semibold" style={body}>
+        {website && (
+          <a href={website} target="_blank" rel="noopener noreferrer" aria-label={`Open ${product.name}`} className="text-orange-600 hover:text-orange-700 dark:text-orange-400">
+            <ArrowUpRight className="h-5 w-5" />
+          </a>
+        )}
+        <Link href={`/portfolio/${project.slug}`} aria-label={`${product.name} case study`} className="text-gray-700 hover:text-orange-600 dark:text-gray-300 dark:hover:text-orange-400">
+          <ArrowRight className="h-5 w-5" />
+        </Link>
+      </div>
+    </motion.div>
+  );
+}
+
 export function CelestialProductsSection() {
   const products = getCelestialProducts();
   if (products.length === 0) return null;
+  const flagships = products.filter((p) => p.product.flagship);
+  const others = products.filter((p) => !p.product.flagship);
 
   return (
     <section className="border-t border-gray-100 bg-white py-20 dark:border-gray-900 dark:bg-gray-950 sm:py-24" aria-labelledby="celestial-products-heading">
@@ -168,10 +209,17 @@ export function CelestialProductsSection() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {products.map((project, index) => (
+          {flagships.map((project, index) => (
             <ProductCard key={project.slug} project={project} compact index={index} />
           ))}
         </div>
+        {others.length > 0 && (
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {others.map((project, index) => (
+              <ProductRow key={project.slug} project={project} index={index} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
