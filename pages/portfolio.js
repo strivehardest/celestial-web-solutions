@@ -17,7 +17,7 @@ const PLACEHOLDER_IMAGE = "/png/screenshots/placeholder.svg";
 const PORTFOLIO_IMAGES = {
   "act-campus-care": "/png/screenshots/act-campus-care.webp",
   "sikalens": "/images/stores/sikalens-02-home.jpeg",
-  "ghana-logos": "/portfolio/mobile/ghana-logos.png",
+  "ghana-logos": "/portfolio/mobile/ghana-logos.webp",
   "ghanas-event": "/png/screenshots/ghanas-event.webp",
   "ghanas-event-app": "/images/stores/ghanas-event-app-home.jpg",
   "ghanas-event-blog": "/png/screenshots/ghanas-event-blog.webp",

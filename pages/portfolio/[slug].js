@@ -393,7 +393,7 @@ const DeviceMockup = ({ project }) => {
             <div className="col-span-2 space-y-2">
               <div
                 className="relative w-full rounded-2xl overflow-hidden shadow-xl ring-1 ring-gray-200 dark:ring-gray-700 cursor-zoom-in group"
-                style={{ paddingBottom: '62.5%' }}
+                style={{ paddingBottom: project.desktopImageAspect || '62.5%' }}
                 onClick={() => openModal(project.desktopImage, `${project.title} - Desktop`)}
               >
                 <div className="absolute inset-0">
@@ -430,7 +430,7 @@ const DeviceMockup = ({ project }) => {
           <div className="space-y-2">
             <div
               className="relative w-full rounded-2xl overflow-hidden shadow-xl ring-1 ring-gray-200 dark:ring-gray-700 cursor-zoom-in group"
-              style={{ paddingBottom: '56.25%' }}
+              style={{ paddingBottom: project.desktopImageAspect || '56.25%' }}
               onClick={() => openModal(project.desktopImage, `${project.title} - Desktop`)}
             >
               <div className="absolute inset-0">
@@ -554,6 +554,33 @@ const MockupGallery = ({ project }) => {
 
   if (mockups.length === 0) return null;
 
+  const devices = mockups.filter((shot) => !shot.wide);
+  const wides = mockups.filter((shot) => shot.wide);
+
+  const renderTile = (shot) => (
+    <button
+      key={shot.src}
+      type="button"
+      onClick={() => setActive(shot)}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 text-left transition hover:border-orange-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-orange-500/50"
+      aria-label={`Expand ${project.title} ${shot.label} mockup`}
+    >
+      <div className="flex flex-1 items-center justify-center p-4 sm:p-5">
+        <Image
+          src={shot.src}
+          alt={`${project.title} — ${shot.label} mockup`}
+          width={shot.width}
+          height={shot.height}
+          className="h-auto max-h-64 w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes={shot.wide ? '(max-width: 1024px) 100vw, 800px' : '(max-width: 640px) 50vw, 320px'}
+        />
+      </div>
+      <span className="border-t border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 dark:border-gray-800 dark:text-gray-300" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
+        {shot.label}
+      </span>
+    </button>
+  );
+
   return (
     <>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
@@ -563,30 +590,17 @@ const MockupGallery = ({ project }) => {
         <p className="text-gray-600 dark:text-gray-400 mb-6" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
           {project.title} on desktop, laptop, tablet and phone.
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {mockups.map((shot) => (
-            <button
-              key={shot.src}
-              type="button"
-              onClick={() => setActive(shot)}
-              className={`group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 text-left transition hover:border-orange-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-orange-500/50 ${shot.wide ? 'col-span-2 sm:col-span-3' : ''}`}
-              aria-label={`Expand ${project.title} ${shot.label} mockup`}
-            >
-              <div className={`relative w-full ${shot.wide ? 'aspect-[1024/375]' : 'aspect-[4/3]'} p-3 sm:p-5`}>
-                <Image
-                  src={shot.src}
-                  alt={`${project.title} — ${shot.label} mockup`}
-                  fill
-                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03] sm:p-5"
-                  sizes={shot.wide ? '(max-width: 1024px) 100vw, 800px' : '(max-width: 640px) 50vw, 280px'}
-                />
-              </div>
-              <span className="border-t border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 dark:border-gray-800 dark:text-gray-300" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
-                {shot.label}
-              </span>
-            </button>
-          ))}
-        </div>
+        {devices.length > 0 && (
+          <div
+            className="grid grid-cols-2 gap-4 sm:[grid-template-columns:var(--mockup-cols)]"
+            style={{ '--mockup-cols': devices.map((shot) => `${(shot.width / shot.height).toFixed(3)}fr`).join(' ') }}
+          >
+            {devices.map((shot) => renderTile(shot))}
+          </div>
+        )}
+        {wides.map((shot) => (
+          <div key={shot.src} className="mt-4">{renderTile(shot)}</div>
+        ))}
       </motion.div>
 
       <AnimatePresence>

@@ -212,7 +212,7 @@ const portfolioItems = [
     description: "The library of official Ghanaian brand logos — 102 logos across 15 categories in SVG & PNG, with Premium and a developer API.",
     tech: ["Next.js", "React", "Tailwind CSS", "Sanity", "Paystack"],
     link: "/portfolio/ghana-logos",
-    image: "/portfolio/desktop/ghana-logos.png",
+    image: "/portfolio/desktop/ghana-logos.webp",
     accent: "#006B3F"
   },
   {
