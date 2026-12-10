@@ -22,6 +22,7 @@ const staticPaths = [
   { path: '/',                                                                        priority: 1.0, changefreq: 'daily'   },
   { path: '/about',                                                                   priority: 0.7, changefreq: 'monthly' },
   { path: '/portfolio',                                                               priority: 0.8, changefreq: 'weekly'  },
+  { path: '/products',                                                                priority: 0.8, changefreq: 'monthly' },
   { path: '/contact',                                                                 priority: 0.6, changefreq: 'monthly' },
   { path: '/request-a-service',                                                       priority: 0.8, changefreq: 'monthly' },
   { path: '/pricing',                                                                 priority: 0.7, changefreq: 'monthly' },

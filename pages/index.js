@@ -30,6 +30,7 @@ const PremiumCTA = dynamic(() => import('../components/PremiumCTA'), { ssr: fals
 import { TextCTA } from '../components/PremiumCTA';
 import CTASection from '../components/CTASection';
 import GlassButton from '../components/GlassButton';
+import { CelestialProductsSection } from '../components/CelestialProducts';
 import dynamic from 'next/dynamic';
 import { client, urlFor } from '../lib/sanity'
 
@@ -204,6 +205,15 @@ const portfolioItems = [
     link: "/portfolio/sikalens",
     image: "/images/stores/sikalens-02-home.jpeg",
     accent: "#0E6A62"
+  },
+  {
+    title: "Ghana Logos",
+    category: "Web Platform · Design Resources",
+    description: "The library of official Ghanaian brand logos — 102 logos across 15 categories in SVG & PNG, with Premium and a developer API.",
+    tech: ["Next.js", "React", "Tailwind CSS", "Sanity", "Paystack"],
+    link: "/portfolio/ghana-logos",
+    image: "/portfolio/desktop/ghana-logos.png",
+    accent: "#006B3F"
   },
   {
     title: "ACT Campus Care 2.0",
@@ -802,6 +812,9 @@ const IndexPage = ({ latestPosts = [] }) => {
 
         {/* ── PORTFOLIO SHOWCASE  ── */}
         <PortfolioShowcase />
+
+        {/* ── CELESTIAL PRODUCTS ── */}
+        <CelestialProductsSection />
 
         {/* Blog Section */}
         <section className="py-24 bg-gray-50 dark:bg-gray-800">
