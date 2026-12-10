@@ -121,7 +121,7 @@ export default function Navbar() {
   };
 
   const navLinkClass = (active) =>
-    `inline-flex items-center gap-1.5 px-3 py-2 text-[15px] font-medium rounded-lg transition-colors ${
+    `inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-[14px] font-medium rounded-lg transition-colors xl:gap-1.5 xl:px-3 xl:text-[15px] ${
       active
         ? 'text-gray-950 dark:text-white'
         : 'text-gray-700 hover:text-gray-950 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/10'
@@ -188,7 +188,7 @@ export default function Navbar() {
               </motion.span>
             </motion.span>
             <motion.span
-              className="hidden sm:block leading-tight"
+              className="hidden sm:block lg:hidden xl:block leading-tight"
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
@@ -271,6 +271,13 @@ export default function Navbar() {
               Portfolio
             </Link>
             <Link
+              href="/products"
+              className={navLinkClass(isActive('/products'))}
+              style={{ fontFamily: 'Albert Sans, sans-serif' }}
+            >
+              Products
+            </Link>
+            <Link
               href="/pricing"
               className={navLinkClass(isActive('/pricing'))}
               style={{ fontFamily: 'Albert Sans, sans-serif' }}
@@ -346,7 +353,7 @@ export default function Navbar() {
             <LanguageSwitcher variant="header" dropUp={false} />
             <Link
               href="/contact"
-              className="group relative inline-flex items-center justify-center rounded-full border border-gray-900 bg-white px-4 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50 dark:border-white dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="group relative inline-flex items-center justify-center whitespace-nowrap rounded-full border border-gray-900 bg-white px-4 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-50 dark:border-white dark:bg-transparent dark:text-white dark:hover:bg-white/10"
               style={{ fontFamily: 'Albert Sans, sans-serif' }}
             >
               <span className="relative z-10 inline-flex items-center">
@@ -356,7 +363,7 @@ export default function Navbar() {
             </Link>
             <Link
               href="/request-a-service"
-              className="group relative inline-flex items-center justify-center rounded-full bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+              className="group relative inline-flex items-center justify-center whitespace-nowrap rounded-full bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
               style={{ fontFamily: 'Albert Sans, sans-serif' }}
             >
               <span className="relative z-10 inline-flex items-center">
@@ -416,6 +423,9 @@ export default function Navbar() {
 
                 <Link href="/portfolio" className="block rounded-xl px-4 py-3 text-base font-medium text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
                   Portfolio
+                </Link>
+                <Link href="/products" className="block rounded-xl px-4 py-3 text-base font-medium text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
+                  Products
                 </Link>
                 <Link href="/pricing" className="block rounded-xl px-4 py-3 text-base font-medium text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
                   Pricing

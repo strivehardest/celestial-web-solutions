@@ -37,6 +37,7 @@ const SERVICE_LINKS = [
 
 const COMPANY_LINKS = [
   { label: 'About', href: '/about' },
+  { label: 'Products', href: '/products' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Best in Accra', href: '/best-web-designer-in-accra' },
   { label: 'Request a Service', href: '/request-a-service' },
