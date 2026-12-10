@@ -1,17 +1,18 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Boxes, MapPin, ShieldCheck, Wrench } from 'lucide-react';
+import { MapPin, ShieldCheck, Wrench } from 'lucide-react';
 import { getCelestialProducts } from '../data/projects';
 import { ProductCard } from '../components/CelestialProducts';
+import ProductsHero from '../components/ProductsHero';
 import GlassButton from '../components/GlassButton';
 import WhatsAppButton from '../components/WhatsAppButton';
 
 const BASE_URL = 'https://www.celestialwebsolutions.net';
 const PAGE_URL = `${BASE_URL}/products`;
-const TITLE = 'Celestial Products — Apps Built by Celestial Web Solutions';
+const TITLE = 'Products Built by Celestial — SikaLens, GhanaLogos & More';
 const DESCRIPTION =
-  'Products built and owned by Celestial Web Solutions: SikaLens, the offline MoMo & bank tracker for Ghana on Google Play and the App Store, and GhanaLogos, the library of official Ghanaian brand logos in SVG & PNG.';
+  'Products built and owned by Celestial Web Solutions: SikaLens, the offline MoMo & bank tracker for Ghana on Google Play and the App Store; GhanaLogos, the library of official Ghanaian brand logos in SVG & PNG; plus Celestial Shopping and Finance Tracker.';
 
 const display = { fontFamily: 'Bricolage Grotesque, sans-serif' };
 const body = { fontFamily: 'Albert Sans, sans-serif' };
@@ -44,7 +45,8 @@ function buildJsonLd(products) {
           '@type': product.type || 'SoftwareApplication',
           name: product.name,
           description: product.tagline,
-          url: product.website || project.link,
+          url: project.siteStatus !== 'inactive' && product.website ? product.website : `${BASE_URL}/portfolio/${project.slug}`,
+          mainEntityOfPage: `${BASE_URL}/portfolio/${project.slug}`,
           image: absolute(product.cover),
           applicationCategory: product.applicationCategory,
           operatingSystem: product.operatingSystem,
@@ -60,7 +62,9 @@ function buildJsonLd(products) {
 
 export default function ProductsPage() {
   const products = getCelestialProducts();
-  const ogImage = absolute(products.find((p) => p.slug === 'ghana-logos')?.image || '/logo.png');
+  const flagships = products.filter((p) => p.product.flagship);
+  const others = products.filter((p) => !p.product.flagship);
+  const ogImage = absolute('/products/og-products.jpg');
 
   return (
     <>
@@ -69,7 +73,7 @@ export default function ProductsPage() {
         <meta name="description" content={DESCRIPTION} />
         <meta
           name="keywords"
-          content="Celestial Web Solutions products, SikaLens, GhanaLogos, Ghana logos, MoMo tracker Ghana, Ghana apps, made in Ghana software"
+          content="Celestial Web Solutions products, SikaLens, GhanaLogos, Celestial Shopping, Finance Tracker, Ghana logos, MoMo tracker Ghana, Ghana apps, made in Ghana software"
         />
         <link rel="canonical" href={PAGE_URL} />
         <meta property="og:type" content="website" />
@@ -99,38 +103,32 @@ export default function ProductsPage() {
       </Head>
 
       <div className="min-h-screen bg-white dark:bg-gray-950">
-        <section className="relative overflow-hidden bg-gray-950 pb-20 pt-36 sm:pb-24 sm:pt-40">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
-              <span
-                className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/15 px-4 py-2 text-sm font-semibold text-orange-400"
-                style={body}
-              >
-                <Boxes className="h-4 w-4" />
-                CELESTIAL PRODUCTS
-              </span>
-              <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-6xl" style={display}>
-                Products built and owned by <span className="text-orange-400">Celestial Web Solutions</span>
-              </h1>
-              <p className="max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl" style={body}>
-                We don&rsquo;t only build for clients — we launch and run our own software for Ghana. Explore our live apps,
-                try them for free, and read how each one was built.
-              </p>
-              <p className="mt-6 text-sm font-semibold text-gray-400" style={body}>
-                {products.length} live {products.length === 1 ? 'product' : 'products'} ·{' '}
-                {products.map((p) => p.product.name).join(' · ')}
-              </p>
-            </motion.div>
-          </div>
-        </section>
+        <ProductsHero products={products} />
 
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <section id="products" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mb-10 max-w-2xl">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl" style={display}>Flagship products</h2>
+            <p className="mt-3 text-lg text-gray-600 dark:text-gray-300" style={body}>Live, maintained and used across Ghana every day.</p>
+          </div>
           <div className="grid gap-8 md:grid-cols-2">
-            {products.map((project, index) => (
+            {flagships.map((project, index) => (
               <ProductCard key={project.slug} project={project} index={index} />
             ))}
           </div>
+
+          {others.length > 0 && (
+            <>
+              <div className="mb-10 mt-20 max-w-2xl">
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl" style={display}>More from Celestial</h2>
+                <p className="mt-3 text-lg text-gray-600 dark:text-gray-300" style={body}>Web apps we built and run in-house to put our stack to work.</p>
+              </div>
+              <div className="grid gap-8 md:grid-cols-2">
+                {others.map((project, index) => (
+                  <ProductCard key={project.slug} project={project} index={index} />
+                ))}
+              </div>
+            </>
+          )}
         </section>
 
         <section className="border-y border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-gray-900">
