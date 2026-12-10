@@ -71,6 +71,111 @@ const projects = [
       appStoreUrl: "https://apps.apple.com/app/id6826582927",
       platforms: ["Android (Google Play)", "iOS (App Store)"],
     },
+    isCelestialProduct: true,
+    product: {
+      name: "SikaLens",
+      icon: "/products/sikalens-icon.png",
+      cover: "/images/stores/sikalens-02-home.jpeg",
+      coverType: "phone",
+      accent: "#0E6A62",
+      tagline: "Offline MoMo & bank expense tracker for Ghana — paste SMS, keep GH₵ wallets true, PIN-locked on your phone.",
+      type: "MobileApplication",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Android, iOS",
+      platforms: ["Android", "iOS"],
+      highlights: [
+        "Paste MTN, Telecel & AirtelTigo MoMo SMS",
+        "Multi-wallet MoMo, bank & cash books in GH₵",
+        "PIN lock with fingerprint / Face ID",
+        "Budgets, insights, CSV & PDF export",
+      ],
+      website: "https://sikalens.app",
+      websiteLabel: "sikalens.app",
+    },
+  },
+  {
+    title: "Ghana Logos",
+    slug: "ghana-logos",
+    youtubeId: "",
+    category: "web platform",
+    client: "Celestial Web Solutions",
+    clientCountry: "Ghana",
+    description:
+      "GhanaLogos is the reference library of official Ghanaian brand logos, built for and by Celestial Web Solutions. Search and download 102 official logos of Ghana's banks, telecoms, government agencies, universities, football clubs and media houses in SVG and PNG — 5 free downloads a day, Premium for unlimited 4K exports, and a developer API. Live at ghanalogos.com.",
+    image: "/png/projects/ghana-logos.png",
+    desktopImage: "/portfolio/desktop/ghana-logos.png",
+    mobileImage: "/portfolio/mobile/ghana-logos.png",
+    heroImage: "/portfolio/mockups/ghana-logos-devices.png",
+    screenshot: "/png/screenshots/ghana-logos-full.jpg",
+    screenshotLabel: "Full homepage in dark mode",
+    screenshotMaxWidth: 360,
+    mockups: [
+      { src: "/portfolio/mockups/ghana-logos-imac.png", label: "iMac", width: 1024, height: 789 },
+      { src: "/portfolio/mockups/ghana-logos-macbook.png", label: "MacBook", width: 1024, height: 674 },
+      { src: "/portfolio/mockups/ghana-logos-iphone.png", label: "iPhone", width: 501, height: 1024 },
+      { src: "/portfolio/mockups/ghana-logos-devices.png", label: "Desktop, tablet & mobile", width: 1024, height: 375, wide: true },
+      { src: "/png/projects/ghana-logos.png", label: "Responsive across every screen", width: 1024, height: 375, wide: true },
+    ],
+    link: "https://www.ghanalogos.com",
+    siteStatus: "live",
+    process: [
+      { title: "Discovery & Planning", desc: "Scoped a Ghana-first logo library: 15 categories, A–Z browsing, verified sources from Wikipedia and Wikimedia Commons, a daily free-download quota, Premium plans and a developer API." },
+      { title: "Design & Prototyping", desc: "Designed a clean Kente-striped interface in Bricolage Grotesque and Urbanist with logo cards on transparency grids, category pages, logo detail pages and a dark mode." },
+      { title: "Platform Build", desc: "Built on the Next.js App Router with Sanity as the logo store, SVG + PNG export at 512–4096px, copy-SVG-code, Google / GitHub / email magic-link sign-in, contributor submissions and a REST API with bearer keys." },
+      { title: "Payments & Launch", desc: "Wired Paystack (Mobile Money and cards) for Premium and API plans, added SEO metadata, FAQs and GA4, and launched on Vercel at ghanalogos.com. Completed Wednesday, 28 October 2026." }
+    ],
+    tech: ["Next.js (App Router)", "React", "Tailwind CSS", "Sanity", "Paystack", "Google Analytics 4", "Vercel"],
+    techLogos: [
+      { name: "Next.js (App Router)", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
+      { name: "React",               logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+      { name: "Tailwind CSS",        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
+      { name: "Sanity",              logo: "https://cdn.worldvectorlogo.com/logos/sanity.svg" },
+      { name: "Paystack",            logo: "https://upload.wikimedia.org/wikipedia/commons/f/f9/Paystack_Logo.svg" },
+      { name: "Google Analytics 4",  logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" },
+      { name: "Vercel",              logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" },
+    ],
+    startDate: "2026-10-07",
+    completionDate: "2026-10-28",
+    duration: "3 weeks",
+    features: [
+      "102 official logos of Ghanaian brands",
+      "15 categories — banks, telecoms, government, education, sports, media and more",
+      "A–Z browsing, search and sorting (featured, name, most downloaded)",
+      "Vector SVG downloads, ready for Figma, Illustrator and the web",
+      "Transparent PNG exports at 512, 1024 and 2048px (4096px with Premium)",
+      "Copy SVG code straight into code, slides or design tools",
+      "5 free downloads a day, reset at midnight GMT",
+      "Premium from GH₵50/month or GH₵400/year — unlimited downloads and 4K PNGs",
+      "Paystack checkout with Mobile Money (MTN, Telecel, AirtelTigo) and cards",
+      "Developer REST API with API keys, usage dashboard and tiered plans",
+      "Contribute / Submit a logo — contributors credited and paid via Mobile Money",
+      "Sign in with Google, GitHub, password or email magic link",
+      "Verified sources — every logo links back to its official origin",
+      "Dark mode",
+      "SEO metadata, Open Graph and FAQs",
+      "Responsive mobile-first design",
+    ],
+    isCelestialProduct: true,
+    product: {
+      name: "GhanaLogos",
+      icon: "/products/ghana-logos-icon.svg",
+      cover: "/portfolio/desktop/ghana-logos.png",
+      coverType: "browser",
+      accent: "#006B3F",
+      tagline: "The reference library of official Ghanaian brand logos — banks, telecoms, government, universities and media in SVG & PNG.",
+      type: "WebApplication",
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Web",
+      platforms: ["Web"],
+      highlights: [
+        "102 official logos across 15 categories",
+        "SVG + PNG up to 4K, copy SVG code",
+        "5 free downloads daily, Premium from GH₵50",
+        "Developer API with bearer keys",
+      ],
+      website: "https://www.ghanalogos.com",
+      websiteLabel: "ghanalogos.com",
+    },
   },
   {
     title: "ACT Campus Care 2.0",
@@ -1057,6 +1162,7 @@ const projects = [
 // Display order for compact showcases such as the footer. Inactive sites are skipped.
 export const featuredProjectSlugs = [
   "sikalens",
+  "ghana-logos",
   "act-campus-care",
   "ghanas-event",
   "ghanas-event-app",
@@ -1071,6 +1177,11 @@ export function getFeaturedProjects(limit = featuredProjectSlugs.length) {
     .map((slug) => projects.find((project) => project.slug === slug))
     .filter((project) => project && project.siteStatus !== "inactive")
     .slice(0, limit);
+}
+
+// Products built and owned by Celestial Web Solutions (flagged with `isCelestialProduct`).
+export function getCelestialProducts() {
+  return projects.filter((project) => project.isCelestialProduct && project.product);
 }
 
 export default projects;

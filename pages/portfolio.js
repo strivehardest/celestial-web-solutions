@@ -17,6 +17,7 @@ const PLACEHOLDER_IMAGE = "/png/screenshots/placeholder.svg";
 const PORTFOLIO_IMAGES = {
   "act-campus-care": "/png/screenshots/act-campus-care.webp",
   "sikalens": "/images/stores/sikalens-02-home.jpeg",
+  "ghana-logos": "/portfolio/mobile/ghana-logos.png",
   "ghanas-event": "/png/screenshots/ghanas-event.webp",
   "ghanas-event-app": "/images/stores/ghanas-event-app-home.jpg",
   "ghanas-event-blog": "/png/screenshots/ghanas-event-blog.webp",
@@ -61,6 +62,7 @@ const CATEGORIES = [
   "e-commerce & retail",
   "events & ticketing",
   "mobile app",
+  "web platforms",
   "portfolio & personal",
   "news & media",
   "educational institutions",
@@ -130,6 +132,8 @@ function matchesFilter(p, filter) {
         title.includes("homes") || title.includes("building");
     case "events & ticketing":
       return category.includes("event") || category.includes("ticketing");
+    case "web platforms":
+      return category.includes("web platform") || category.includes("saas");
     case "mobile app":
       return category.includes("mobile app") || category.includes("mobile") || title.includes("app");
     case "churches & religious":

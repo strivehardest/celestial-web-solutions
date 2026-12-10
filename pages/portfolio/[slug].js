@@ -536,6 +536,85 @@ const DeviceMockup = ({ project }) => {
   );
 };
 
+// Pre-rendered device mockups (transparent PNGs) — shown contained, never cropped.
+const MockupGallery = ({ project }) => {
+  const mockups = Array.isArray(project.mockups) ? project.mockups : [];
+  const [active, setActive] = useState(null);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setActive(null); };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [active]);
+
+  if (mockups.length === 0) return null;
+
+  return (
+    <>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
+          Device Mockups
+        </h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-6" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
+          {project.title} on desktop, laptop, tablet and phone.
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          {mockups.map((shot) => (
+            <button
+              key={shot.src}
+              type="button"
+              onClick={() => setActive(shot)}
+              className={`group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 text-left transition hover:border-orange-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-orange-500/50 ${shot.wide ? 'col-span-2 sm:col-span-3' : ''}`}
+              aria-label={`Expand ${project.title} ${shot.label} mockup`}
+            >
+              <div className={`relative w-full ${shot.wide ? 'aspect-[1024/375]' : 'aspect-[4/3]'} p-3 sm:p-5`}>
+                <Image
+                  src={shot.src}
+                  alt={`${project.title} — ${shot.label} mockup`}
+                  fill
+                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03] sm:p-5"
+                  sizes={shot.wide ? '(max-width: 1024px) 100vw, 800px' : '(max-width: 640px) 50vw, 280px'}
+                />
+              </div>
+              <span className="border-t border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 dark:border-gray-800 dark:text-gray-300" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
+                {shot.label}
+              </span>
+            </button>
+          ))}
+        </div>
+      </motion.div>
+
+      <AnimatePresence>
+        {active && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[9999] flex cursor-pointer items-center justify-center p-4"
+            onClick={() => setActive(null)}
+          >
+            <div className="absolute inset-0 bg-black/90 backdrop-blur-sm" />
+            <img
+              src={active.src}
+              alt={`${project.title} — ${active.label} mockup`}
+              className="relative z-10 max-h-[85vh] max-w-[92vw] object-contain"
+            />
+            <div className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 text-sm text-white/70" style={{ fontFamily: 'Albert Sans, sans-serif' }}>
+              {active.label} · click anywhere or press ESC to close
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
 // --- SSG ---
 export async function getStaticPaths() {
   const paths = projects.map((p) => ({ params: { slug: p.slug } }));
@@ -737,22 +816,37 @@ export default function ProjectDetail({ project, currentIndex, prevProject: prev
 
         {/* ── Hero Section ── */}
         <section className="relative min-h-[70vh] flex items-end overflow-hidden">
-          <div className="absolute inset-0">
-            <Image
-              src={project.desktopImage || project.image}
-              alt={project.title}
-              fill
-              className="object-cover hidden md:block"
-              priority
-            />
-            <Image
-              src={project.mobileImage || project.desktopImage || project.image}
-              alt={project.title}
-              fill
-              className="object-cover md:hidden"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
+          <div className="absolute inset-0 bg-gray-950">
+            {project.heroImage ? (
+              <div className="absolute inset-y-0 right-0 hidden w-[55%] md:block">
+                <Image
+                  src={project.heroImage}
+                  alt={project.title}
+                  fill
+                  className="object-contain object-center px-6 pb-10 pt-28 opacity-90"
+                  sizes="55vw"
+                  priority
+                />
+              </div>
+            ) : (
+              <Image
+                src={project.desktopImage || project.image}
+                alt={project.title}
+                fill
+                className="object-cover hidden md:block"
+                priority
+              />
+            )}
+            {!project.heroImage && (
+              <Image
+                src={project.mobileImage || project.desktopImage || project.image}
+                alt={project.title}
+                fill
+                className="object-cover md:hidden"
+                priority
+              />
+            )}
+            <div className={`absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20 ${project.heroImage ? 'md:bg-gradient-to-r md:from-gray-950 md:via-gray-950/80 md:to-transparent' : ''}`} />
           </div>
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-32">
@@ -907,8 +1001,10 @@ export default function ProjectDetail({ project, currentIndex, prevProject: prev
               {/* Device Mockup Section — primary picture layout */}
               <DeviceMockup project={project} />
 
+              <MockupGallery project={project} />
+
               {/* Project Showcase Image — skip when framed mobile store gallery already covers visuals */}
-              {project.image && !(Array.isArray(project.mobileScreenshots) && project.mobileScreenshots.length > 0) && (
+              {project.image && !(Array.isArray(project.mobileScreenshots) && project.mobileScreenshots.length > 0) && !(project.mockups?.length > 0) && (
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
                   <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
                     Project Snapshot
@@ -1013,10 +1109,13 @@ export default function ProjectDetail({ project, currentIndex, prevProject: prev
               {/* Full Page Screenshot — skip for mobile screenshot galleries (use DeviceMockup phones instead) */}
               {project.screenshot && !(Array.isArray(project.mobileScreenshots) && project.mobileScreenshots.length > 0) && !imageError['screenshot'] && (
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
+                  <h2 className={`text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white ${project.screenshotLabel ? 'mb-2' : 'mb-6'}`} style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
                     Full Page Preview
                   </h2>
-                  <div className="relative group">
+                  {project.screenshotLabel && (
+                    <p className="mb-6 text-gray-600 dark:text-gray-400" style={{ fontFamily: 'Albert Sans, sans-serif' }}>{project.screenshotLabel}</p>
+                  )}
+                  <div className="relative group mx-auto" style={project.screenshotMaxWidth ? { maxWidth: project.screenshotMaxWidth } : undefined}>
                     <motion.div className="cursor-pointer relative overflow-hidden rounded-2xl ring-1 ring-gray-200 dark:ring-gray-800 shadow-xl"
                       onClick={handleImageClick} whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                       <div ref={imageContainerRef} className="relative h-[500px] overflow-hidden bg-gray-100 dark:bg-gray-900">
